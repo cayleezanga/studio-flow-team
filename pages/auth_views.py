@@ -7,4 +7,4 @@ class StaffLoginView(LoginView):
     template_name = 'registration/login.html'
 
     def get_default_redirect_url(self):
-        return reverse('reservations')
+        return reverse('reservations' if self.request.user.is_staff else 'my_reservations')

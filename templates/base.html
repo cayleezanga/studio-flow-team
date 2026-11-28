@@ -17,14 +17,19 @@
         <ul class="navbar-nav ms-auto align-items-md-center">
           <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'schedule' %}">Class Schedule</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'reservations' %}">Reservations</a></li>
+          {% if request.user.is_staff %}
+           <li class="nav-item"><a class="nav-link" href="{% url 'reservations' %}">Reservations</a></li>
+           {% elif request.user.is_authenticated %}
+           <li class="nav-item"><a class="nav-link" href="{% url 'my_reservations' %}">My reservations</a></li>
+           {% endif %}
           {% if request.user.is_staff %}<li class="nav-item"><a class="nav-link" href="{% url 'payments' %}">Payments</a></li>{% endif %}
           {% if request.user.is_staff %}<li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>{% endif %}
           <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
           {% if request.user.is_authenticated %}
           <li class="nav-item ms-md-3"><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary" type="submit">Log out</button></form></li>
           {% else %}
-          <li class="nav-item ms-md-3"><a class="btn btn-sm btn-outline-secondary" href="{% url 'login' %}">Staff login</a></li>
+          <li class="nav-item ms-md-3"><a class="btn btn-sm btn-outline-secondary" href="{% url 'login' %}">Log in</a></li>
+           <li class="nav-item ms-md-2"><a class="btn btn-sm btn-dark" href="{% url 'signup' %}">Sign up</a></li>
           {% endif %}
         </ul>
       </div>

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}My Reservations | Studio Flow{% endblock %}
+{% block content %}
+<h1 class="display-6 fw-semibold">My reservations</h1>
+<p class="text-muted">Only your own class bookings appear here.</p>
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead class="table-light"><tr><th>Class</th><th>When</th><th>Instructor</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for r in reservations %}
+    <tr>
+      <td>{{ r.session.class_type.class_name }}</td>
+      <td>{{ r.session.session_date|date:'M j, Y' }} · {{ r.session.start_time|time:'g:i A' }}</td>
+      <td>{{ r.session.instructor.first_name }} {{ r.session.instructor.last_name }}</td>
+      <td>{{ r.booking_status }}</td>
+      <td>
+        {% if r.booking_status == 'Booked' and r.session.session_date >= today %}
+          <form method="post" action="{% url 'my_reservation_cancel' r.pk %}" onsubmit="return confirm('Cancel this reservation?');">
+            {% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit">Cancel</button>
+          </form>
+        {% else %}—{% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5" class="text-muted">You have no reservations yet. <a href="{% url 'schedule' %}">Browse classes</a>.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p class="small text-muted">Payments are tracked by studio staff only. Contact the studio about paid or refunded bookings.</p>
+{% endblock %}

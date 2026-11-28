@@ -3,9 +3,15 @@ from . import views, payment_views
 
 from . import dashboard_views
 
+from . import customer_views
+
 urlpatterns = [
     path('', views.home, name='home'),
     path('schedule/', views.schedule, name='schedule'),
+    path('accounts/signup/', customer_views.signup, name='signup'),
+    path('my-reservations/', customer_views.my_reservations, name='my_reservations'),
+    path('classes/<int:session_id>/book/', customer_views.customer_book_class, name='customer_book_class'),
+    path('my-reservations/<int:pk>/cancel/', customer_views.my_reservation_cancel, name='my_reservation_cancel'),
     path('reservations/', views.reservations, name='reservations'),
     path('reservations/new/', views.book_class, name='book_class'),
     path('reservations/<int:pk>/', views.reservation_detail, name='reservation_detail'),
