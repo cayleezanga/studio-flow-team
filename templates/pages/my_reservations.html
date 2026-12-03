@@ -3,6 +3,7 @@
 {% block content %}
 <h1 class="display-6 fw-semibold">My reservations</h1>
 <p class="text-muted">Only your own class bookings appear here.</p>
+<div class="alert alert-light border"><strong>Your demo wallet:</strong> ${{ wallet_balance|floatformat:2 }} <span class="small text-muted">(fictional credit; no real money)</span></div>
 <div class="table-responsive"><table class="table table-hover align-middle">
   <thead class="table-light"><tr><th>Class</th><th>When</th><th>Instructor</th><th>Status</th><th></th></tr></thead>
   <tbody>
@@ -25,5 +26,5 @@
   {% endfor %}
   </tbody>
 </table></div>
-<p class="small text-muted">Payments are tracked by studio staff only. Contact the studio about paid or refunded bookings.</p>
+<p class="small text-muted">Wallet payments are recorded in the staff payment ledger. Cancelling a Wallet-funded booking refunds the demo credit automatically; other payment records require staff assistance.</p>
 {% endblock %}

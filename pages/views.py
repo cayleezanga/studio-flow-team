@@ -62,7 +62,8 @@ def book_class(request):
             form.add_error(None, exc)
         else:
             messages.success(
-                request, 'Reservation reactivated.' if reactivated else 'Reservation created.'
+                request, 'Reservation reactivated and demo wallet charged.' if reactivated
+                else 'Reservation created and demo wallet charged.'
             )
             return redirect('reservation_detail', pk=reservation.pk)
     return render(request, 'pages/book_class.html', {'form': form})

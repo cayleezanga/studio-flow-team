@@ -46,6 +46,10 @@ def change_payment_status(*, payment_id, new_status, payment_method=None):
     A Refund is a status marker for the demo, not a transfer of money.
     """
     payment = Payment.objects.select_for_update().get(pk=payment_id)
+    if payment.payment_method == 'Wallet':
+        raise ValidationError(
+            'Wallet payments are managed automatically. Cancel the reservation to refund demo credit.'
+        )
     allowed = {
         'Pending': {'Pending', 'Paid'},
         'Paid': {'Paid', 'Refunded'},

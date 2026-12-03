@@ -12,6 +12,7 @@ class Member(models.Model):
     last_name = models.CharField(max_length=60)
     email = models.CharField(max_length=255, unique=True)
     phone = models.CharField(max_length=25, blank=True, null=True)
+    wallet_balance = models.DecimalField(max_digits=8, decimal_places=2, default=100)
     # Django login account; existing sample members remain unlinked.
     user = models.OneToOneField(
         'auth.User', on_delete=models.PROTECT, db_column='user_id',

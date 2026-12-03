@@ -14,17 +14,11 @@ class BookClassForm(forms.Form):
         empty_label='Choose a class session',
     )
 
-    create_pending_payment = forms.BooleanField(
-        label='Also create a Pending payment record (no real charge)',
-        required=False,
-        initial=False,
-    )
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for name, field in self.fields.items():
             field.widget.attrs['class'] = (
-                'form-check-input' if name == 'create_pending_payment' else 'form-select'
+                'form-select'
             )
 
 

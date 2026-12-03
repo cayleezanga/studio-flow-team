@@ -55,6 +55,9 @@ def payment_detail(request, pk):
 @require_http_methods(['GET', 'POST'])
 def payment_edit(request, pk):
     payment = get_object_or_404(payment_query(), pk=pk)
+    if payment.payment_method == 'Wallet':
+        messages.error(request, 'Wallet records cannot be edited here; cancel the reservation to refund demo credit.')
+        return redirect('payment_detail', pk=pk)
     form = UpdatePaymentForm(request.POST or None, initial={
         'payment_status': payment.payment_status,
         'payment_method': payment.payment_method or '',

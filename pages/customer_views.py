@@ -56,6 +56,7 @@ def my_reservations(request):
             .order_by('-session__session_date', '-session__start_time'))
     return render(request, 'pages/my_reservations.html', {
         'reservations': rows, 'today': timezone.localdate(),
+        'wallet_balance': member.wallet_balance,
     })
 
 
@@ -82,9 +83,11 @@ def customer_book_class(request, session_id):
         except ValidationError as exc:
             messages.error(request, exc.messages[0])
         else:
-            messages.success(request, 'Booking reactivated!' if reactivated else 'Class booked successfully!')
+            messages.success(request, 'Booking reactivated and wallet charged!' if reactivated else 'Class booked! The class price was deducted from your demo wallet.')
             return redirect('my_reservations')
-    return render(request, 'pages/customer_book_class.html', {'session': session})
+    return render(request, 'pages/customer_book_class.html', {
+        'session': session, 'wallet_balance': member.wallet_balance,
+    })
 
 
 @login_required(login_url='login')
@@ -110,5 +113,5 @@ def my_reservation_cancel(request, pk):
         except ValidationError as exc:
             messages.error(request, exc.messages[0])
         else:
-            messages.success(request, 'Your reservation was cancelled. Contact staff about any payment records.')
+            messages.success(request, 'Your reservation was cancelled. Any Wallet payment was refunded to your demo credit.')
     return redirect('my_reservations')
